@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tienda - Página Principal</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+:root{
+  --primary: #2c354e; 
+  --secondary: #2e3a4e; 
+  --accent: #3d5d85; 
+  --bg: #f5f7fb;
+  --text: #1e293b;
+  --muted: #485669;
+  --white: #fff;
+  --shadow: 0 8px 24px rgba(0,0,0,0.1);
+  --radius: 18px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Header con curva compacta */
+header{
+  position: relative;
+  text-align: center;
+  color: white;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  padding: 60px 20px 80px; /* reducido */
+}
+header img{
+  width:80px; /* más pequeño */
+  height:80px;
+  border-radius:50%;
+  object-fit:cover;
+  border:3px solid white;
+  margin-bottom:12px;
+}
+h1{
+  font-size:32px; /* más compacto */
+  font-weight:800;
+}
+p.lead{
+  font-size:16px;
+  color:rgba(255,255,255,0.85);
+  margin-top:6px;
+}
+/* Ola inferior más sutil */
+header::after{
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:50px; /* reducido */
+  background: var(--bg);
+  clip-path: ellipse(80% 100% at 50% 100%);
+}
+
+/* Main */
+main{
+  margin-top:-40px; /* menos espacio */
+  padding: 0 30px 40px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:30px;
+  justify-items:center;
+}
+
+/* Tarjetas */
+.card{
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow:hidden;
+  box-shadow: var(--shadow);
+  transition: all 0.35s ease;
+  max-width:260px;
+  display:flex;
+  flex-direction:column;
+}
+.card:hover{
+  transform: translateY(-6px) scale(1.02);
+  box-shadow:0 14px 35px rgba(0,0,0,0.12);
+}
+.card img{
+  width:100%;
+  height:180px; /* más compacto */
+  object-fit:cover;
+}
+.card-content{
+  padding:16px; /* menos padding */
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.card .title{
+  font-size:18px; /* ligeramente más pequeño */
+  font-weight:600;
+  margin-bottom:12px;
+  color: var(--primary);
+}
+.card .btn{
+  padding:8px 18px; /* más compacto */
+  border:none;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  transition: all 0.25s ease;
+  text-decoration:none;
+  display:inline-block;
+}
+.card .btn:hover{
+  background: linear-gradient(135deg, var(--secondary), var(--accent));
+  transform: translateY(-2px);
+  box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Footer curvo más compacto */
+footer{
+  position:relative;
+  text-align:center;
+  background: linear-gradient(135deg, var(--secondary), var(--primary));
+  color:white;
+  padding:40px 20px 15px; /* reducido */
+  margin-top:40px;
+  font-size:14px;
+}
+footer::before{
+  content:"";
+  position:absolute;
+  top:-40px; /* reducido */
+  left:0;
+  width:100%;
+  height:50px; /* reducido */
+  background: var(--bg);
+  clip-path: ellipse(80% 100% at 50% 0%);
+}
+
+/* Responsive */
+@media(max-width:600px){
+  h1{font-size:26px;}
+  .grid{gap:20px;}
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <img src="IMG/logocerro.png" alt="logo">
+    <h1>DESTILERIA CERRO AZUL</h1>
+    <p class="lead">PRODUCTOS DISPONIBLES</p>
+  </header>
+
+  <main>
+    <section class="grid" aria-label="Listado de productos">
+
+      <!-- Producto 1 -->
+      <article class="card">
+        <a href="piquete.html">
+          <img src="IMG/PIQUETE.png" alt="Piquete" />
+        </a>
+        <div class="card-content">
+          <div class="title">PIQUETE</div>
+          <a class="btn" href="piquete.html">Ver producto</a>
+        </div>
+      </article>
+
+      <!-- Producto 2 -->
+      <article class="card">
+        <a href="sabroson.html">
+          <img src="IMG/SABROSON.png" alt="Sabroson" />
+        </a>
+        <div class="card-content">
+          <div class="title">SABROSON</div>
+          <a class="btn" href="sabroson.html">Ver producto</a>
+        </div>
+      </article>
+
+      <!-- Producto 3 -->
+      <article class="card">
+        <a href="gran.html">
+          <img src="IMG/LOGOGRAN.png" alt="Gran Caribe" />
+        </a>
+        <div class="card-content">
+          <div class="title">GRAN CARIBE</div>
+          <a class="btn" href="gran.html">Ver producto</a>
+        </div>
+      </article>
+
+<!-- Producto 4 -->
+      <article class="card">
+        <a href="masdrovia.html">
+          <img src="IMG/logomasdrovia.png" alt="Gran Carive" />
+        </a>
+        <div class="card-content">
+          <div class="title">MASDROVIA</div>
+          <a class="btn" href="masdrovia.html">Ver producto</a>
+        </div>
+      </article>
+
+      <!-- Producto 5 -->
+      <article class="card">
+        <a href="island.html">
+          <img src="IMG/logonectar.png" alt="Quemon" />
+        </a>
+        <div class="card-content">
+          <div class="title">ISLAND NECTAR</div>
+          <a class="btn" href="island.html">Ver producto</a>
+        </div>
+      </article>
+      <!-- Producto 6 -->
+      <article class="card">
+        <a href="promocionespiquete.html">
+          <img src="IMG/promo1.png" alt="" />
+        </a>
+        <div class="card-content">
+          <div class="title">PROMOCIONES PIQUETE</div>
+          <a class="btn" href="promocionespiquete.html">Ver producto</a>
+        </div>
+      </article>
+       <!-- Producto 7 -->
+      <article class="card">
+        <a href="promocionessabroson.html">
+          <img src="IMG/promo2.png" alt="" />
+        </a>
+        <div class="card-content">
+          <div class="title">PROMOCIONES SABROSON</div>
+          <a class="btn" href="promocionessabroson.html">Ver producto</a>
+        </div>
+      </article>
+
+
+
+
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> DESTILERIA CERRO AZUL • Practicante Valladares
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
